@@ -36,6 +36,9 @@ create policy "Users delete their own annotations"
   on public.annotations for delete to authenticated
   using (user_id = (select auth.uid()));
 
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.annotations to authenticated;
+
 create table if not exists public.reading_state (
   user_id uuid not null references auth.users(id) on delete cascade,
   document_id text not null,
@@ -59,3 +62,5 @@ create policy "Users update their own reading state"
 create policy "Users delete their own reading state"
   on public.reading_state for delete to authenticated
   using (user_id = (select auth.uid()));
+
+grant select, insert, update, delete on public.reading_state to authenticated;
